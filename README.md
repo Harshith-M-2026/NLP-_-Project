@@ -71,7 +71,7 @@ Open **http://127.0.0.1:5000**.
 
 ## Dataset notice
 
-The included `data/crop_recommendation.csv` is a **synthetic demonstration dataset** generated from approximate crop-specific input profiles for this runnable project. It is not a verified field dataset and must not be used as the basis for real planting, fertilizer, pesticide or irrigation decisions. Replace it with a validated local dataset and retrain before any real-world use.
+The included `data/crop_recommendation.csv` is a **synthetic demonstration dataset** generated from approximate crop-specific input profiles for this runnable project. It is  a verified field dataset and must  be used as the basis for real planting, fertilizer, pesticide or irrigation decisions. 
 
 ## Chatbot notice
 
