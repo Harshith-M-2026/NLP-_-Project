@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSense AI | Smart Farming Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">✦</span> AgriSense <b>AI</b></a>
+  <nav><a href="#predictor">Crop Predictor</a><a href="#assistant">Farm Assistant</a><a href="#about">About</a></nav>
+  <span class="live"><i></i> AI farming tools</span>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">INTELLIGENCE FOR EVERY FIELD</p>
+      <h1>Grow smarter.<br><em>Harvest better.</em></h1>
+      <p class="hero-text">Make more informed crop decisions with machine learning and an agricultural assistant that speaks your language.</p>
+      <a class="primary-link" href="#predictor">Explore crop prediction <span>↗</span></a>
+      <div class="hero-stats"><div><strong>7</strong><small>Farm inputs</small></div><div><strong>Top 3</strong><small>Crop matches</small></div><div><strong>3</strong><small>Languages</small></div></div>
+    </div>
+    <div class="hero-art"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="plant plant-one">♣</div><div class="plant plant-two">♣</div><div class="art-label"><span>✦</span> Data-led agriculture</div></div>
+  </section>
+
+  <section class="section" id="predictor">
+    <div class="section-heading"><div><p class="eyebrow">01 / MACHINE LEARNING</p><h2>Find your best-fit crop</h2><p>Enter your soil and climate readings to see three model predictions.</p></div><span class="section-icon">⌁</span></div>
+    <form id="predict-form" class="predict-card">
+      <div class="fields">
+        <label>Nitrogen <small>N · kg/ha</small><input name="N" type="number" min="0" max="300" step="any" value="90" required></label>
+        <label>Phosphorus <small>P · kg/ha</small><input name="P" type="number" min="0" max="300" step="any" value="42" required></label>
+        <label>Potassium <small>K · kg/ha</small><input name="K" type="number" min="0" max="300" step="any" value="43" required></label>
+        <label>Temperature <small>°C</small><input name="temperature" type="number" min="-5" max="60" step="any" value="25" required></label>
+        <label>Humidity <small>%</small><input name="humidity" type="number" min="0" max="100" step="any" value="80" required></label>
+        <label>Soil pH <small>0–14</small><input name="ph" type="number" min="0" max="14" step="any" value="6.5" required></label>
+        <label>Rainfall <small>mm</small><input name="rainfall" type="number" min="0" max="1000" step="any" value="180" required></label>
+      </div>
+      <div class="form-bottom"><p>Use recent soil-test and local weather readings for better input quality.</p><button class="button" type="submit">Predict suitable crops <span>→</span></button></div>
+      <div id="prediction-result" class="result" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section class="section assistant-section" id="assistant">
+    <div class="section-heading"><div><p class="eyebrow">02 / NLP MULTILINGUAL ASSISTANT</p><h2>Ask your farm questions</h2><p>Chat in English, Kannada or Telugu. Replies automatically follow the language of your message.</p></div><span class="section-icon">✳</span></div>
+    <div class="chat-card">
+      <div class="chat-top"><div class="avatar">✦</div><div><b>AgriSense Assistant</b><small>English · ಕನ್ನಡ · తెలుగు</small></div><span class="online">● Ready</span></div>
+      <div id="chat-messages" class="chat-messages"><div class="message bot">Namaste! Ask me about crops, soil, irrigation, fertilizers or pests in English, ಕನ್ನಡ or తెలుగు. I will reply in the same language.</div></div>
+      <form id="chat-form" class="chat-input"><input id="chat-text" placeholder="Type your agricultural question..." autocomplete="off" required><button class="button" type="submit" aria-label="Send message">Send ↗</button></form>
+      <div class="suggestions"><button type="button" data-question="How can I improve soil health?">Soil health</button><button type="button" data-question="How should I manage irrigation?">Irrigation</button><button type="button" data-question="How can I control pests?">Pest management</button></div>
+    </div>
+  </section>
+
+  <section class="about" id="about"><div><p class="eyebrow">03 / ABOUT AGRISENSE</p><h2>Technology rooted in the real world.</h2></div><p>AgriSense combines a Random Forest classification model with a multilingual question-and-answer assistant. It is designed as an educational prototype to support—not replace—local agricultural experts, soil testing and official advisories.</p></section>
+</main>
+<footer><span>✦ AgriSense AI</span><span>Built for smarter, more informed farming.</span></footer>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body></html>
